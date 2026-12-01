@@ -3,6 +3,7 @@
 **Category:** Resurrection (Kiroween 2026)
 **Live app:** https://vishnu2663.github.io/Stock-Foil-Kiro/
 **Source:** https://github.com/Vishnu2663/Stock-Foil-Kiro (MIT)
+**Demo video:** https://youtu.be/5Yy2N4oPu1c · **Blog post:** https://dev.to/vishnu_v_3bff7cb52fc6699b/i-resurrected-the-tally-stick-that-burned-down-parliament-and-built-it-with-kiro-1kg9
 **How Kiro was used:** [docs/HOW_KIRO_WAS_USED.md](HOW_KIRO_WAS_USED.md)
 
 ## What is resurrected, and why
