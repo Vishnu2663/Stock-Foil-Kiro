@@ -57,7 +57,7 @@ server and no account, and keeps everything on the device.
   only).
 
 ## How it was built
-Built in Kiro IDE from an empty folder: a written brief, 6 steering files, 16 specs, 5 agent hooks, 2 custom agents
+Built in Kiro IDE from an empty folder: a written brief, 6 steering files, 17 specs, 6 agent hooks, 2 custom agents
 and parallel sub-agents. The scanner is tested against a photo simulator: the real printed sheet is rendered,
 photographed with tilt, blur, JPEG compression, glare, dim light and fingers, and scanned back. The suite has 188 tests
 in 44 test files (fast-check property tests). Accuracy runs (`npm run test:accuracy`, 200 runs each):
@@ -66,6 +66,9 @@ in 44 test files (fast-check property tests). Accuracy runs (`npm run test:accur
 - received mark: 81 of 82 thumbs read as thumbs, 0 empty boxes read as marked, glare and fingers always "unclear".
 
 The paper card, punch reading and received mark have also been tried on real printed paper.
+
+MCP: Playwright MCP runs a live end-to-end check of the deployed app → [docs/MCP_LIVE_CHECK.md](MCP_LIVE_CHECK.md)
+(8 of 8 checks passed on 1 December 2026: four demo card sets at phone and desktop width).
 
 ## Honest limits
 - One person holding both halves can punch both. The protocol assumes each side keeps their own half; a witness

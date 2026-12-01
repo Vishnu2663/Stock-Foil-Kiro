@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Live check (MCP)",
+  "description": "Manual. Uses the Playwright MCP to upload the four demo card sets to the live app at 390 px and 1280 px, compares the results with demo-cards/expected.json and updates docs/MCP_LIVE_CHECK.md.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run the live check with the Playwright MCP tools (not a script), following .kiro/specs/live-mcp-check/design.md. Do not change any app code in src/, public/, tests/ or scripts/. For each width, 390x844 then 1280x800: browser_resize; browser_navigate to https://vishnu2663.github.io/Stock-Foil-Kiro/#/scan and wait for 'Choose photos (one or both at once)'; make sure the app language is English (Settings) so the text matches. Then for each set 1-genuine, 2-extra-hole, 3-wrong-half, 4-two-shifts: click 'Choose photos (one or both at once)', browser_file_upload both files of demo-cards/<set>/ with absolute paths, wait for the result, read the stamp, the days, the formula, the disputed note and the amount from the page, compare with demo-cards/expected.json, save a screenshot to docs/screenshots/mcp/set<N>-<name>-<width>.png, then click 'Scan another'. Also record browser_console_messages (errors and warnings) and whether document.documentElement.scrollWidth > innerWidth at 390 px. Update docs/MCP_LIVE_CHECK.md (date, URL, MCP version, the table, console and scroll results). Report PASS or FAIL per set and width. If a tool fails, retry once, then record the exact tool and error; never fake a result."
+  }
+}

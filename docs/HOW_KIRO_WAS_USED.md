@@ -27,11 +27,11 @@ AI) live in always-on steering. Area rules load only when Kiro touches that area
 
 ## Specs vs vibe coding
 - **Phase 0 was vibe mode:** steering, hooks, agents and the scaffold.
-- **Everything after that is spec-driven.** There are 16 specs in `.kiro/specs/`, each with `requirements.md`, `design.md` and
+- **Everything after that is spec-driven.** There are 17 specs in `.kiro/specs/`, each with `requirements.md`, `design.md` and
   `tasks.md`:
   - foundation, card-core, printable-card, photo-simulator, vision-scanner, pair-and-pay, payday-scan,
     ledger-and-money, story-demo-lab, languages-and-voice, optional-ai, phone-polish-and-deploy (Phases 1–12);
-  - wage-history-and-pay-slip, received-thumb-mark, scanner-speed and demo-cards (added later).
+  - wage-history-and-pay-slip, received-thumb-mark, scanner-speed, demo-cards and live-mcp-check (added later).
 - **Fix rounds updated the spec first.** For example:
   - after two webcam recordings of a failed scan, payday-scan gained requirements R6 and R7;
   - "Check the cut" and phone accuracy became R9;
@@ -67,7 +67,8 @@ After the app was working, two improvements were added as new specs instead of a
 | i18n sync | a file in `src/ui` is saved | runs the string extractor and the pack checker, lists new or missing strings |
 | Guard .kiro | `.gitignore` is edited | checks that `.kiro` is never ignored (a submission rule) |
 | Kiro log | a spec task finishes | when all of a spec's tasks are done, appends a dated entry to `docs/KIRO_LOG.md` |
-| Pre-submit audit | manual | checks every submission requirement (URL, offline, licence, `.kiro`, video, write-up) and reports pass/fail |
+| Pre-submit audit | manual | checks every submission requirement (URL, offline, licence, `.kiro`, video, write-up, the MCP live check) and reports pass/fail |
+| Live check (MCP) | manual | uses the Playwright MCP to upload the four demo card sets to the live site at 390 px and 1280 px, compares with `demo-cards/expected.json` and updates `docs/MCP_LIVE_CHECK.md` |
 
 ## Custom agents and sub-agents
 - **`scanner-reviewer`** (`.kiro/agents/scanner-reviewer.json`): reviews changes in `src/vision` against the rule
@@ -82,15 +83,27 @@ After the app was working, two improvements were added as new specs instead of a
   801 strings).
 
 ## MCP
-A free MCP setup was planned (Playwright for screenshots, GitHub for Actions and Pages status, fetch for library docs).
-Writing `.kiro/settings/mcp.json` was blocked by a workspace permission rule, so the proposed config is in
-`docs/mcp.proposed.json` and no MCP server was active. Instead, Kiro drove headless Chrome directly over the DevTools
-protocol from small scripts. The scripts used Chrome's fake camera fed with videos made by the photo simulator, so the
-full scan → join → pay flow could be run, checked for console errors and sideways scroll, and screenshotted at phone
-(390 px) and desktop (1280 px) widths.
+The Playwright part of the early proposal (`docs/mcp.proposed.json`, kept as history) is now live in
+`.kiro/settings/mcp.json`. The first attempt to write that file was blocked by a workspace permission rule, so early
+testing used hand-written DevTools-protocol scripts with Chrome's fake camera.
+
+On 1 December 2026:
+- **Config:** one server, Playwright MCP (`npx -y @playwright/mcp@latest --headless`, version 0.0.86), no tokens. The
+  GitHub and fetch servers from the proposal were not added.
+- **Spec:** [.kiro/specs/live-mcp-check/](../.kiro/specs/live-mcp-check/) (requirements, design, tasks).
+- **Use:** Kiro ran an end-to-end check of the live site from chat with the MCP tools (`browser_resize`,
+  `browser_navigate`, `browser_click`, `browser_file_upload`, `browser_wait_for`, `browser_evaluate`,
+  `browser_take_screenshot`, `browser_console_messages`). It uploaded the four demo card sets at 390 px and 1280 px
+  and compared each result with `demo-cards/expected.json`.
+- **Result:** 8 of 8 checks PASS (4 sets × 2 widths), 0 console errors or warnings, no sideways scroll at 390 px. Set 1
+  also read correctly with the app in Hindi. Report and screenshots: [docs/MCP_LIVE_CHECK.md](MCP_LIVE_CHECK.md).
+- **Re-run:** the manual hook "Live check (MCP)" repeats the check with one click.
 
 ## Powers
-None. Kiro Powers were not confirmed as available in this session, and nothing was installed without approval.
+None installed. Kiro Powers exist in this Kiro IDE (packages of MCP tools and instructions, installed from the Powers
+panel or kiro.dev/powers). The curated ones named in the Kiro docs are Datadog, Dynatrace, Figma, Neon, Netlify,
+Postman, Supabase, Stripe, Strands SDK and AWS Aurora. None of these fit a static, offline app with no backend, so none
+was installed, and nothing is installed without the owner's approval.
 
 ## Property-based tests and the bugs they caught
 - **Size:** 188 tests in 44 test files, written with fast-check (plus a speed benchmark that runs only with `BENCH=1`).
@@ -121,7 +134,8 @@ Real bugs the tests caught (details in KIRO_LOG):
    and fixed before release.
 
 ## In numbers
-- 16 specs, 6 steering files, 5 hooks, 2 custom agents.
+- 17 specs, 6 steering files, 6 hooks, 2 custom agents, 1 MCP server (Playwright).
 - 188 tests in 44 test files.
 - 6 UI languages at 801 of 801 strings.
 - Built in Kiro IDE over the Submission Period. The commit history is on GitHub.
+- The demo video was recorded earlier and shows 16 specs and 5 hooks; the MCP live check was added after recording.

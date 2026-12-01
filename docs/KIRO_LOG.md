@@ -178,3 +178,13 @@ Phase 0 was vibe mode (steering, hooks, agents, scaffold). Phases 1 to 12 are sp
 - Checks: 188 tests passing (11 new), npm test 101 s; accuracy unchanged (phone 0/200 wrong, live 0 wrong of 199 read;
   cut check 200/200, 0/62 forged; thumbs 81/82, empty 44/44, glare 18/18, fingers 8/8, smudges 22/22, signatures 26/26);
   build green.
+## 2026-12-01 · live-mcp-check · Playwright MCP live end-to-end check
+- Built: `.kiro/settings/mcp.json` with one server, Playwright MCP (`npx -y @playwright/mcp@latest --headless`,
+  0.0.86, no tokens); spec `.kiro/specs/live-mcp-check/`; manual hook "Live check (MCP)"; item (10) added to the
+  Pre-submit audit hook; report `docs/MCP_LIVE_CHECK.md`; screenshots in `docs/screenshots/mcp/`. No app code changed.
+- This time writing `.kiro/settings/mcp.json` was not blocked, and the server connected. Kiro used the MCP tools from
+  chat (resize, navigate, click, file upload, wait, evaluate, screenshot, console messages) on the live site.
+- Result: the four demo card sets at 390 px and 1280 px, 8 of 8 PASS against `demo-cards/expected.json`
+  (₹15,200 genuine; ₹15,200 with day 11 worker-only and ₹700 disputed; halves do not match, nothing paid; ₹14,250 for
+  20½ days). 0 console errors or warnings; no sideways scroll at 390 px. Set 1 also read correctly in Hindi.
+- Kiro Powers: available in this IDE; none of the documented ones fits this app, none installed.
