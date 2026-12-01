@@ -8,7 +8,8 @@ Stock & Foil resurrects the split stick for the millions of people paid daily in
 
 - **Live app:** https://vishnu2663.github.io/Stock-Foil-Kiro/
 - **Judges: test it in 1 minute with ready-made demo cards → [demo-cards/](demo-cards/)**
-- **Demo video:** _link added after recording_
+- **Demo video:** https://youtu.be/5Yy2N4oPu1c
+- **Blog post:** https://dev.to/vishnu_v_3bff7cb52fc6699b/i-resurrected-the-tally-stick-that-burned-down-parliament-and-built-it-with-kiro-1kg9
 - Built with [Kiro](https://kiro.dev) for **Kiroween 2026**, category **Resurrection**.
 - **Project description:** [docs/DEVPOST.md](docs/DEVPOST.md) · **How Kiro was used:** [docs/HOW_KIRO_WAS_USED.md](docs/HOW_KIRO_WAS_USED.md)
 
@@ -68,7 +69,7 @@ All in `tests/`, written with fast-check. The photo simulator (`src/render/scene
 - The supported capture envelope is about ±25° rotation, mild tilt, blur ≲1.3 px at ~3.6 px/mm, noise, uneven light, the whole half in frame. Outside it the app warns instead of guessing.
 
 ## Built with Kiro
-**The build brief came first.** Before any code, the full build brief was created using Kiro AI: product, users, the 1834 story, hard rules, exact layout and scanner numbers, and the submission requirements. It is in [docs/BUILD_BRIEF.md](docs/BUILD_BRIEF.md), and the steering file `product.md` includes it in every Kiro session, so every spec, hook and line of code was built from it.
+**The build brief came first.** Before any code, the build brief was drafted with an AI assistant outside Kiro and committed as [docs/BUILD_BRIEF.md](docs/BUILD_BRIEF.md): product, users, the 1834 story, hard rules, exact layout and scanner numbers, and the submission requirements. The steering file `product.md` includes it in every Kiro session, so every spec, hook and line of code was built from it.
 
 
 Everything Kiro used is in [`.kiro/`](.kiro/): 17 specs (`.kiro/specs/`), 6 steering files (`.kiro/steering/`), 6 agent hooks (`.kiro/hooks/`), 2 custom agents (`.kiro/agents/`) and 1 MCP server (`.kiro/settings/mcp.json`). The test suite has 188 tests in 44 test files. The write-up is [docs/HOW_KIRO_WAS_USED.md](docs/HOW_KIRO_WAS_USED.md), the build log is [docs/KIRO_LOG.md](docs/KIRO_LOG.md) and the original brief is [docs/BUILD_BRIEF.md](docs/BUILD_BRIEF.md). Deployment: [DEPLOY.md](DEPLOY.md).
@@ -130,6 +131,9 @@ All cards: worker **Ramesh**, employer **Vishnu Builders**, **₹700 a day**, **
 Full guide: [demo-cards/README.md](demo-cards/README.md)
 
 ---
+
+## Disclosure
+The build brief (docs/BUILD_BRIEF.md) was drafted with an AI assistant outside Kiro before the build started; all code, specs, steering, hooks and tests were made in Kiro.
 
 ## Licences
 

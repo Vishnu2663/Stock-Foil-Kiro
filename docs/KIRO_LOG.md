@@ -45,7 +45,7 @@ Phase 0 was vibe mode (steering, hooks, agents, scaffold). Phases 1 to 12 are sp
 
 ## 2026-11-18 · Phase 0 · Kiro setup and scaffold (Vibe mode)
 
-- Built: docs/BUILD_BRIEF.md (the full brief), 7 steering files, 5 hooks, 2 custom agents, scaffold (Vite, React, strict TypeScript, Vitest, fast-check), LICENSE, README stub, icon.svg.
+- Saved: docs/BUILD_BRIEF.md (the brief, drafted outside Kiro). Built: 7 steering files, 5 hooks, 2 custom agents, scaffold (Vite, React, strict TypeScript, Vitest, fast-check), LICENSE, README stub, icon.svg.
 - Kiro features: steering (always, fileMatch, manual), agent hooks, custom agents, vibe mode.
 - Note: TypeScript 7 ships without the compiler API that the string extractor needs, so typescript is pinned to 5.9.
 

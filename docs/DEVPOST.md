@@ -84,6 +84,7 @@ MCP: Playwright MCP runs a live end-to-end check of the deployed app → [docs/M
 ## Disclosure 
 An earlier prototype was built after the start of the Submission Period for testing, in a separate repository. 
 This repository is a ground-up rebuild made with Kiro; no code was copied from the prototype. 
+The build brief (docs/BUILD_BRIEF.md) was drafted with an AI assistant outside Kiro before the build started; all code, specs, steering, hooks and tests were made in Kiro.
 
 
 ## Third-party licences
